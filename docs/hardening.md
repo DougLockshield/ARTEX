@@ -25,5 +25,7 @@
 - [ ] Implementar política restritiva de saída.
 - [ ] Validar isolamento IPv4 e IPv6.
 - [ ] Revisar proteção das credenciais.
-- [ ] Validar integridade das dependências.
+- [x] Validar integridade das dependências.
 - [ ] Implementar testes dos controles defensivos.
+
+A validação de integridade desta etapa é estática e está em [INTEGRITY_REVIEW.md](INTEGRITY_REVIEW.md). Os testes dos controles não foram executados, porque esta etapa não executa a aplicação.

@@ -1,5 +1,9 @@
 *
 !.gitignore
 !README.md
+!CHANGELOG.md
+!LICENSE
 !docs/
 !docs/*.md
+!defense/
+!defense/*
