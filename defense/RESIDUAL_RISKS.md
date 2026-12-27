@@ -11,7 +11,7 @@ O agente pode executar shell. As flags `RemoteScriptExecutionEnabled` e `Runtime
 ## Downloads fora do self-update
 
 - `install.sh` e `update.sh` ainda podem executar `npm ci` e `go build` na instalação ou recompilação local. Isso baixa dependências pelos locks existentes; não é atualização automática do upstream.
-- O `Dockerfile` ainda parte de `python:3.12-slim-bookworm` e ainda executa `apt-get`. O build para em seguida, porque a instalação flutuante do Playwright foi recusada.
+- O `Dockerfile` parte de `python:3.12-slim-bookworm`, baixa o tarball oficial do Node 20.20.2, confere o SHA-256 e instala Playwright em versão fixa. Esse build ainda usa a rede para obter esses artefatos pinados.
 - `docker pull` manual, fora do Compose e dos scripts, não é bloqueado pela constante `AutomaticImagePullEnabled`.
 
 ## Código antigo ainda presente
@@ -26,7 +26,7 @@ O workflow não dispara mais por tag. O arquivo ainda descreve build, smoke test
 
 ## Imagem e benchmark
 
-`docker-compose.yml` exige `artex:local` e `postgres:16-alpine` já presentes. `docker-compose.bench.yml` aponta para `Dockerfile.bench`, que não está neste tree. Esse compose não produz a imagem de benchmark enquanto o Dockerfile correspondente estiver ausente.
+`docker-compose.yml` constrói `artex:local` neste repositório e exige `postgres:16-alpine` já presente. `docker-compose.bench.yml` aponta para `Dockerfile.bench`, que não está neste tree. Esse compose não produz a imagem de benchmark enquanto o Dockerfile correspondente estiver ausente.
 
 ## Histórico e ambiente
 

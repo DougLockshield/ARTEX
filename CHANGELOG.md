@@ -2,6 +2,23 @@
 
 Registro das alterações de Supply Chain Security desta etapa. O `CHANGELOG.md` do produto ARTEX não é este arquivo e não é versionado aqui.
 
+## 2026-12-27 — Repositório instalável para laboratório
+
+### Adicionado
+
+- Código da aplicação necessário para instalação local ou Docker a partir deste repositório.
+- README com o passo a passo de instalação e as recomendações de segurança do laboratório.
+
+### Ajustado
+
+- O `Dockerfile` instala Node 20.20.2 com SHA-256 oficial e Playwright em versões fixas.
+- O Compose constrói `artex:local` a partir deste repositório e continua sem pull da imagem upstream.
+- `install.sh` gera o binário local e a imagem `artex:local` antes de subir o stack.
+
+Justificativa: permitir validar a aplicação em outro laboratório sem reativar self-update, consulta ao upstream ou pull de `autumn27/artex`.
+
+Limitação: o build Docker ainda baixa Node, pacotes npm pinados e o Chromium do Playwright. Postgres e a imagem base Python precisam ser obtidos pelo operador. A aplicação continua sem validação de runtime nesta etapa.
+
 ## 2026-12-27 — Encerramento da primeira etapa de auditoria estática
 
 ### Adicionado

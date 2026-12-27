@@ -11,8 +11,8 @@ Estes controles recusam a ação no código ou no script. Não dependem de o ope
 | Self-update | `defense/policy.go` (`SelfUpdateEnabled`), `server/update.go`, `selfupdate/stage.go` | `/api/update/apply` responde 403 e `Stage` retorna antes da rede. |
 | Consulta de versão ao upstream | `defense/policy.go` (`UpstreamVersionCheckEnabled`), `server/update.go` | `/api/update/check` devolve só a versão local e não chama `FetchLatest`. |
 | Troca do executável | `defense/policy.go` (`BinaryReplacementEnabled`), `selfupdate/bootstrap.go`, `server/update.go` | A inicialização não aplica `artex.new` e o rollback responde 403. |
-| Script remoto de instalação | `install.sh`, `Dockerfile` | `install.sh` não executa `get.docker.com`. O `Dockerfile` não executa o instalador do NodeSource. |
-| Pull automático no Compose principal | `docker-compose.yml`, `install.sh`, `update.sh` | `pull_policy: never`. `update.sh` recusa `docker compose pull`. A imagem `autumn27/artex` não é referenciada. |
+| Script remoto de instalação | `install.sh`, `Dockerfile` | `install.sh` não executa `get.docker.com`. O `Dockerfile` não executa o instalador do NodeSource. Node entra por tarball oficial com SHA-256. |
+| Pull automático no Compose principal | `docker-compose.yml`, `install.sh`, `update.sh` | `pull_policy: never`. O Compose constrói `artex:local` neste repositório. `update.sh` recusa `docker compose pull`. A imagem `autumn27/artex` não é referenciada. |
 | Pull automático no Compose de benchmark | `docker-compose.bench.yml` | `pull_policy: never`. O arquivo ainda declara build; `Dockerfile.bench` não está neste tree. |
 | Disparo automático do release | `.github/workflows/release.yml` | O gatilho `push` de tag `v*` foi removido. O workflow não cria GitHub Release e não publica imagem. |
 

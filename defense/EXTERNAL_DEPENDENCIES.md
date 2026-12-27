@@ -19,10 +19,11 @@ O caminho de módulo `github.com/Autumn-27/artex` e os créditos a `Autumn-27` f
 | --- | --- | --- | --- |
 | `autumn27/artex` | Docker Hub do upstream | Imagem de execução citada pelo Compose original | Removida do Compose. Pull automático desligado. |
 | `postgres:16-alpine` | Docker Hub oficial | Banco PostgreSQL do Compose | Continua declarada, com `pull_policy: never`. Não há download automático. |
-| `python:3.12-slim-bookworm` | Docker Hub oficial | Base do `Dockerfile` | Usada só se alguém construir a imagem manualmente. Esta etapa não constrói. |
+| `python:3.12-slim-bookworm` | Docker Hub oficial | Base do `Dockerfile` | O operador obtém essa imagem antes do build. O Compose não faz pull automático. |
+| `node-v20.20.2-linux-*.tar.xz` | `nodejs.org` | Node 20 na imagem, com SHA-256 oficial | Download do tarball pinado. Sem script remoto canalizado para o shell. |
 | `https://get.docker.com` | Script remoto da Docker | Instalação automática do Docker em `install.sh` | Execução removida. O script local exige Docker já instalado. |
 | `https://deb.nodesource.com/setup_20.x` | Script remoto do NodeSource | Instalar Node 20 na imagem | Execução removida. O `Dockerfile` não canaliza script remoto para o shell. |
-| `@playwright/mcp`, `@playwright/cli`, `playwright` | npm | Navegador e CLI dentro da imagem | Instalação com `@latest` removida. O build da imagem fica bloqueado até existirem versões fixas aprovadas. |
+| `@playwright/mcp@0.0.88`, `@playwright/cli@0.1.27`, `playwright@1.66.1` | npm | Navegador e CLI dentro da imagem | Versões fixas. `@latest` continua recusado. |
 
 ## Serviços chamados em tempo de execução
 

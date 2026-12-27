@@ -1,9 +1,56 @@
-*
-!.gitignore
-!README.md
-!CHANGELOG.md
-!LICENSE
-!docs/
-!docs/*.md
-!defense/
-!defense/*
+# backend
+/data/
+*.db
+*.db-wal
+*.db-shm
+config.json
+scheduler_state.json
+__pycache__/
+*.pyc
+*.pyo
+
+# frontend
+web/node_modules/
+web/.next/
+web/tsconfig.tsbuildinfo
+web/next-env.d.ts
+*.local
+
+# development tools
+.playwright-mcp/
+.playwright-cli/
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# os
+.DS_Store
+Thumbs.db
+
+# claude code local state
+.claude/
+
+# build artifacts
+/artex
+/artex.new
+/artex.new.sha256
+/artex.old
+/artex.failed
+/artex.upgrade.json
+/server/webui/dist/
+/dist/
+/web/out/
+
+# secrets generated at runtime or filled by the operator
+/jwt.key
+.env
+bench/.env
+
+# local benchmark artifacts
+/bench/
+/Dockerfile.bench
+/Dockerfile.bench.v2
+
+# scheduler leftovers
+*-events.csv

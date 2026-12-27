@@ -1,6 +1,6 @@
 # Controles aplicados no tree auditado
 
-Estes arquivos receberam alteração defensiva no working tree local de `horizonl/ARTEX`. Eles não entram neste repositório, porque pertencem ao motor operacional ou ao empacotamento da aplicação.
+Estes arquivos receberam alteração defensiva. O código da aplicação agora também está neste repositório para instalação em laboratório. Self-update, consulta ao upstream e troca automática do executável permanecem desligados.
 
 | Arquivo | Controle |
 | --- | --- |
@@ -15,7 +15,7 @@ Estes arquivos receberam alteração defensiva no working tree local de `horizon
 | `update.sh` | `git pull` desligado. Caminho Docker recusa pull. |
 | `docker-compose.yml` | `artex:local` e `pull_policy: never`. |
 | `docker-compose.bench.yml` | `pull_policy: never`. |
-| `Dockerfile` | Sem pipe do NodeSource. Build recusa Playwright `@latest`. |
+| `Dockerfile` | Sem pipe do NodeSource. Node 20.20.2 com SHA-256. Playwright em versão fixa. |
 | `.github/workflows/release.yml` | Somente `workflow_dispatch`. Release e push de imagem desligados. |
 | `.env.example` | `ARTEX_TAG` comentado como não usado. |
 | `skills/playwright-cli/SKILL.md` | Deixa de instruir instalação `@latest`. |
