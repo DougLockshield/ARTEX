@@ -10,7 +10,7 @@ Guia detalhado da homologação: [docs/INSTALL_LOCKSHIELD_LINUX.md](docs/INSTALL
 
 Esta edição instala o backend Go e a interface web a partir deste repositório privado. O primeiro acesso consiste em definir a senha, aceitar o Usage Notice e entrar com o usuário `ARTEX`.
 
-Não clone, não baixe release e não puxe imagem de `Autumn-27/ARTEX` ou `autumn27/artex`.
+Esta edição é instalada somente a partir deste repositório privado. O repositório original do projeto ARTEX e a imagem Docker `autumn27/artex` não são fontes de clone, release, atualização ou pull nesta distribuição.
 
 ## Pré-requisitos
 
@@ -28,7 +28,7 @@ No Ubuntu 24.04, os pacotes `golang-go` e `nodejs` do `apt` não atendem essas v
 O repositório é privado. Use uma credencial GitHub com acesso de leitura.
 
 ```bash
-git clone --branch ui/lockshield-login --single-branch https://github.com/DougLockshield/ARTEX.git
+git clone --branch main --single-branch https://github.com/DougLockshield/ARTEX.git
 cd ARTEX
 git rev-parse HEAD
 ```

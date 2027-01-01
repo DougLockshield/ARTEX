@@ -2,11 +2,11 @@
 
 Este documento registra a homologação em uma máquina Linux limpa e permite repetir a instalação manualmente.
 
-A branch homologada é `ui/lockshield-login`, no commit `8f08b1ac944df7cd83e3f26b923c04548d3171c8`.
+A homologação foi feita na branch `ui/lockshield-login`, no commit `8f08b1ac944df7cd83e3f26b923c04548d3171c8`. Essa branch foi depois incorporada à `main`. A instalação atual deve usar a `main`.
 
 O repositório de origem é privado: `https://github.com/DougLockshield/ARTEX.git`.
 
-Não clone, não baixe release e não puxe imagem de `Autumn-27/ARTEX` ou `autumn27/artex`.
+Esta edição é instalada somente a partir deste repositório privado. O repositório original do projeto ARTEX e a imagem Docker `autumn27/artex` não são fontes de clone, release, atualização ou pull nesta distribuição.
 
 Self-update, consulta ao upstream original e troca automática do executável permanecem desativados.
 
@@ -133,15 +133,15 @@ Caminho reproduzível usado nesta homologação:
 Na estação autenticada:
 
 ```bash
-git clone --branch ui/lockshield-login --single-branch https://github.com/DougLockshield/ARTEX.git /tmp/artex-homolog-src
+git clone --branch main --single-branch https://github.com/DougLockshield/ARTEX.git /tmp/artex-homolog-src
 cd /tmp/artex-homolog-src
 git rev-parse HEAD
-git ls-remote origin refs/heads/ui/lockshield-login
-git bundle create /tmp/artex-lockshield.bundle ui/lockshield-login
+git ls-remote origin refs/heads/main
+git bundle create /tmp/artex-lockshield.bundle main
 git bundle verify /tmp/artex-lockshield.bundle
 ```
 
-Finalidade: obter o código do repositório privado e confirmar o commit da branch de homologação.
+Finalidade: obter o código do repositório privado e confirmar o commit da `main`.
 
 Copie o bundle para o Linux:
 
@@ -152,23 +152,19 @@ scp /tmp/artex-lockshield.bundle <USUARIO_LINUX>@<IP_DO_LINUX>:/tmp/artex-locksh
 No Linux:
 
 ```bash
-git clone -b ui/lockshield-login /tmp/artex-lockshield.bundle "$HOME/ARTEX"
+git clone -b main /tmp/artex-lockshield.bundle "$HOME/ARTEX"
 cd "$HOME/ARTEX"
 git rev-parse HEAD
 git branch --show-current
 git log -1 --oneline
 ```
 
-O hash homologado foi:
-
-```text
-8f08b1ac944df7cd83e3f26b923c04548d3171c8
-```
+Na homologação, o hash instalado foi `8f08b1ac944df7cd83e3f26b923c04548d3171c8`. Na instalação atual, confira se o `HEAD` corresponde ao commit da `main`.
 
 Se a máquina Linux já tiver uma credencial GitHub válida, o clone direto também é aceitável:
 
 ```bash
-git clone --branch ui/lockshield-login --single-branch https://github.com/DougLockshield/ARTEX.git "$HOME/ARTEX"
+git clone --branch main --single-branch https://github.com/DougLockshield/ARTEX.git "$HOME/ARTEX"
 cd "$HOME/ARTEX"
 git rev-parse HEAD
 ```
@@ -470,6 +466,8 @@ sudo tar -xJf /tmp/node-v20.20.2-linux-x64.tar.xz -C /usr/local --strip-componen
 ```
 
 ### 11.4 Código
+
+Os comandos abaixo são o registro histórico da homologação, quando a branch em uso era `ui/lockshield-login`. Para uma instalação nova, use os comandos da seção 4, apontando para a `main`.
 
 Na estação autenticada:
 
