@@ -16,7 +16,7 @@ Ficam fora deste canal:
 
 Não abra issue pública, pull request público ou discussão pública para relatar uma vulnerabilidade.
 
-Envie o relato de forma privada ao mantenedor desta edição, Douglas Lockshield, pelo canal privado disponível no repositório. Quando o repositório estiver público, prefira o relato privado de vulnerabilidade do GitHub, em **Security → Report a vulnerability**.
+Envie o relato de forma confidencial ao mantenedor desta edição, Douglas Lockshield, pelo e-mail `douglas-lockshield@outlook.com`.
 
 Inclua, na medida do possível:
 
@@ -30,7 +30,7 @@ Não envie senhas, tokens, chaves privadas, dumps de banco ou tráfego de labora
 
 ## O que esperar
 
-- Confirmação de recebimento quando o canal privado estiver disponível.
+- Confirmação de recebimento pelo mesmo canal confidencial.
 - Avaliação do relato e, se confirmado, correção no repositório `DougLockshield/ARTEX`.
 - Comunicação posterior sobre o estado da correção, sem divulgação antecipada de detalhes exploráveis.
 

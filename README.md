@@ -4,25 +4,15 @@ Edição derivada do projeto ARTEX, personalizada por Douglas Lockshield.
 
 Esta edição não é uma distribuição oficial dos autores originais do ARTEX. Os créditos desses autores e a licença AGPL-3.0 permanecem preservados.
 
-Guia detalhado da homologação em Linux: [docs/INSTALL_LOCKSHIELD_LINUX.md](docs/INSTALL_LOCKSHIELD_LINUX.md).
-
-Comunicação responsável de vulnerabilidades: [SECURITY.md](SECURITY.md).
-
-## O que esta edição altera
+## Sobre esta edição
 
 - Interface de autenticação Lockshield Edition, com usuário fixo `ARTEX`, definição inicial de senha e aceite do Usage Notice.
-- Controles defensivos de supply chain: self-update, consulta de versão ao upstream, troca automática do executável, instaladores remotos conhecidos, pull automático de imagem e publicação automática de release permanecem desativados.
-- Instalação a partir deste repositório, com imagem local `artex:local` e sem uso da imagem Docker `autumn27/artex`.
+- Controles defensivos de supply chain descritos em [defense/README.md](defense/README.md). Self-update, consulta de versão ao upstream original, troca automática do executável, instaladores remotos conhecidos, pull automático de imagem e publicação automática de release permanecem desativados.
+- Instalação a partir deste repositório, pelo caminho local homologado.
 
 O repositório original do projeto ARTEX e a imagem Docker `autumn27/artex` não são fontes de clone, release, atualização ou pull nesta distribuição.
 
-As atualizações futuras desta edição serão mantidas no repositório [DougLockshield/ARTEX](https://github.com/DougLockshield/ARTEX).
-
-## Personalizações e controles defensivos
-
-A interface de login, setup e Usage Notice foi adaptada para a identidade Lockshield Edition. O primeiro acesso continua sendo definir a senha, aceitar o Usage Notice e entrar com o usuário `ARTEX`.
-
-Os controles defensivos estão descritos em [defense/README.md](defense/README.md). Eles recusam atualização automática, consulta ao upstream, troca de binário, instaladores remotos conhecidos e pull automático. Não substituem isolamento de laboratório nem autorização de uso.
+As atualizações futuras desta edição serão mantidas em [DougLockshield/ARTEX](https://github.com/DougLockshield/ARTEX).
 
 ## Pré-requisitos
 
@@ -162,7 +152,7 @@ O sucesso do login abre `/function/tasks`. Para sair, use **Log out** no menu do
 
 As atualizações futuras da ARTEX — Lockshield Edition serão mantidas em `DougLockshield/ARTEX`. O operador aplica cada atualização pelo Git, depois de revisar o commit.
 
-Esse processo é manual e controlado. Ele é distinto do self-update da aplicação e da consulta de versão ao upstream original. Esses dois mecanismos permanecem desativados: `/api/update/apply` continua recusado, `/api/update/check` não consulta o upstream original e a inicialização não troca o executável.
+Esse processo é manual e controlado. Self-update e consulta de versão ao upstream original permanecem desativados: `/api/update/apply` continua recusado, `/api/update/check` não consulta o upstream original e a inicialização não troca o executável.
 
 1. Encerre o processo em execução.
 2. No diretório da instalação, confira o remoto e revise os commits novos.
@@ -207,9 +197,8 @@ O Usage Notice da aplicação descreve o escopo de uso pretendido pelos autores 
 | --- | --- |
 | 2026-12-09 | Linha de base documental de segurança do laboratório. |
 | 2026-12-27 | Registro dos controles defensivos de supply chain e inclusão da aplicação instalável para laboratório isolado. |
-| 2027-01-01 | Interface de autenticação Lockshield Edition, guia de instalação em Linux e apontamento da instalação para a branch `main`. |
-| 2027-01-01 | Preparação documental para possível publicação: identificação da edição derivada, créditos, uso responsável e `SECURITY.md`. |
-| 2027-01-01 | Registro de que as atualizações futuras desta edição serão mantidas em `DougLockshield/ARTEX`, com atualização manual pelo Git. |
+| 2027-01-01 | Interface de autenticação Lockshield Edition e apontamento da instalação para a branch `main`. |
+| 2027-01-01 | Identificação da edição derivada, créditos, uso responsável, `SECURITY.md` e atualização manual pelo Git a partir de `DougLockshield/ARTEX`. |
 
 ## Licença e créditos originais
 
