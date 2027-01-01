@@ -1,16 +1,28 @@
 # ARTEX — Lockshield Edition
 
-Console ARTEX para instalação em laboratório Linux isolado, com a interface de autenticação Lockshield Edition.
+Edição derivada do projeto ARTEX, personalizada por Douglas Lockshield.
 
-Self-update, consulta ao upstream e troca automática do executável permanecem desativados.
+Esta edição não é uma distribuição oficial dos autores originais do ARTEX. Os créditos desses autores e a licença AGPL-3.0 permanecem preservados.
 
-Guia detalhado da homologação: [docs/INSTALL_LOCKSHIELD_LINUX.md](docs/INSTALL_LOCKSHIELD_LINUX.md).
+Guia detalhado da homologação em Linux: [docs/INSTALL_LOCKSHIELD_LINUX.md](docs/INSTALL_LOCKSHIELD_LINUX.md).
 
-## Descrição breve
+Comunicação responsável de vulnerabilidades: [SECURITY.md](SECURITY.md).
 
-Esta edição instala o backend Go e a interface web a partir deste repositório privado. O primeiro acesso consiste em definir a senha, aceitar o Usage Notice e entrar com o usuário `ARTEX`.
+## O que esta edição altera
 
-Esta edição é instalada somente a partir deste repositório privado. O repositório original do projeto ARTEX e a imagem Docker `autumn27/artex` não são fontes de clone, release, atualização ou pull nesta distribuição.
+- Interface de autenticação Lockshield Edition, com usuário fixo `ARTEX`, definição inicial de senha e aceite do Usage Notice.
+- Controles defensivos de supply chain: self-update, consulta de versão ao upstream, troca automática do executável, instaladores remotos conhecidos, pull automático de imagem e publicação automática de release permanecem desativados.
+- Instalação a partir deste repositório, com imagem local `artex:local` e sem uso da imagem Docker `autumn27/artex`.
+
+O repositório original do projeto ARTEX e a imagem Docker `autumn27/artex` não são fontes de clone, release, atualização ou pull nesta distribuição.
+
+As atualizações futuras desta edição serão mantidas no repositório [DougLockshield/ARTEX](https://github.com/DougLockshield/ARTEX).
+
+## Personalizações e controles defensivos
+
+A interface de login, setup e Usage Notice foi adaptada para a identidade Lockshield Edition. O primeiro acesso continua sendo definir a senha, aceitar o Usage Notice e entrar com o usuário `ARTEX`.
+
+Os controles defensivos estão descritos em [defense/README.md](defense/README.md). Eles recusam atualização automática, consulta ao upstream, troca de binário, instaladores remotos conhecidos e pull automático. Não substituem isolamento de laboratório nem autorização de uso.
 
 ## Pré-requisitos
 
@@ -25,15 +37,11 @@ No Ubuntu 24.04, os pacotes `golang-go` e `nodejs` do `apt` não atendem essas v
 
 ## Obtenção do código
 
-O repositório é privado. Use uma credencial GitHub com acesso de leitura.
-
 ```bash
 git clone --branch main --single-branch https://github.com/DougLockshield/ARTEX.git
 cd ARTEX
 git rev-parse HEAD
 ```
-
-Se a máquina Linux não tiver credencial GitHub, clone na estação autenticada, gere um bundle e copie-o para o Linux. O procedimento está no guia detalhado.
 
 ## Instalação das dependências
 
@@ -150,10 +158,65 @@ O botão **Log in** permanece bloqueado enquanto a senha estiver vazia ou o Usag
 
 O sucesso do login abre `/function/tasks`. Para sair, use **Log out** no menu do usuário.
 
+## Atualização manual desta edição
+
+As atualizações futuras da ARTEX — Lockshield Edition serão mantidas em `DougLockshield/ARTEX`. O operador aplica cada atualização pelo Git, depois de revisar o commit.
+
+Esse processo é manual e controlado. Ele é distinto do self-update da aplicação e da consulta de versão ao upstream original. Esses dois mecanismos permanecem desativados: `/api/update/apply` continua recusado, `/api/update/check` não consulta o upstream original e a inicialização não troca o executável.
+
+1. Encerre o processo em execução.
+2. No diretório da instalação, confira o remoto e revise os commits novos.
+
+```bash
+cd "$HOME/ARTEX"
+git remote -v
+git fetch origin
+git log --oneline HEAD..origin/main
+git rev-parse HEAD
+git rev-parse origin/main
+```
+
+3. Avance somente para o commit revisado da branch `main` deste repositório.
+
+```bash
+git merge --ff-only origin/main
+git rev-parse HEAD
+```
+
+4. Recompile o frontend e o backend com os mesmos comandos da seção de compilação.
+5. Reinicie o serviço e confirme `/api/health` e `/api/auth/status`.
+6. Confirme que `defense/policy.go` ainda mantém `SelfUpdateEnabled`, `UpstreamVersionCheckEnabled` e `BinaryReplacementEnabled` em `false`.
+
+Não use o self-update da aplicação, não consulte o upstream original e não puxe a imagem `autumn27/artex`. Não grave `config.json` nem `.env` no Git.
+
+## Uso responsável
+
+Use esta edição somente em ambientes autorizados, isolados e sob controle do operador.
+
+- Obtenha autorização explícita antes de qualquer teste.
+- Limite o escopo a sistemas, redes e dados que você tenha permissão para avaliar.
+- Não exponha a aplicação à internet.
+- Não use a edição contra sistemas de terceiros, produção alheia ou alvos fora do escopo autorizado.
+- Preserve o Usage Notice, a licença e os avisos de segurança.
+
+O Usage Notice da aplicação descreve o escopo de uso pretendido pelos autores originais. Esta edição Lockshield não amplia esse escopo.
+
+## Modificações desta edição
+
+| Data | Modificação |
+| --- | --- |
+| 2026-12-09 | Linha de base documental de segurança do laboratório. |
+| 2026-12-27 | Registro dos controles defensivos de supply chain e inclusão da aplicação instalável para laboratório isolado. |
+| 2027-01-01 | Interface de autenticação Lockshield Edition, guia de instalação em Linux e apontamento da instalação para a branch `main`. |
+| 2027-01-01 | Preparação documental para possível publicação: identificação da edição derivada, créditos, uso responsável e `SECURITY.md`. |
+| 2027-01-01 | Registro de que as atualizações futuras desta edição serão mantidas em `DougLockshield/ARTEX`, com atualização manual pelo Git. |
+
 ## Licença e créditos originais
 
 Este software é distribuído sob a GNU Affero General Public License v3.0. O texto completo está em [LICENSE](LICENSE).
 
-A licença AGPL-3.0 e os créditos dos autores originais do projeto ARTEX estão preservados, inclusive no Usage Notice.
+O projeto original é o ARTEX, dos respectivos autores e contribuidores. O Usage Notice da aplicação atribui copyright e propriedade intelectual a esses autores e contribuidores. O caminho de módulo `github.com/Autumn-27/artex` e o crédito histórico a `Autumn-27` foram mantidos.
 
-Controles defensivos: [defense/README.md](defense/README.md).
+A interface web inclui componentes sob licença MIT, com o aviso em [web/LICENSE](web/LICENSE).
+
+As modificações desta edição Lockshield também são oferecidas sob AGPL-3.0.
