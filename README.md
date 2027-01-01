@@ -1,81 +1,159 @@
-# ARTEX Lab
+# ARTEX — Lockshield Edition
 
-Aplicação ARTEX para instalação em laboratório isolado.
+Console ARTEX para instalação em laboratório Linux isolado, com a interface de autenticação Lockshield Edition.
 
-Repositório privado: [https://github.com/DougLockshield/ARTEX](https://github.com/DougLockshield/ARTEX)
+Self-update, consulta ao upstream e troca automática do executável permanecem desativados.
 
-Self-update, consulta ao upstream e troca automática do executável permanecem desativados. A licença AGPL-3.0 e os créditos originais estão preservados.
+Guia detalhado da homologação: [docs/INSTALL_LOCKSHIELD_LINUX.md](docs/INSTALL_LOCKSHIELD_LINUX.md).
 
-## Recomendações de segurança
+## Descrição breve
 
-- Use uma máquina virtual dedicada.
-- Isole essa máquina da rede corporativa.
-- Restrinja o acesso da máquina virtual à internet.
-- Use credenciais exclusivas do laboratório.
-- Não compartilhe arquivos entre a máquina virtual e o hospedeiro.
-- Crie um snapshot antes de qualquer alteração.
-- Monitore as conexões externas originadas no laboratório.
+Esta edição instala o backend Go e a interface web a partir deste repositório privado. O primeiro acesso consiste em definir a senha, aceitar o Usage Notice e entrar com o usuário `ARTEX`.
 
 Não clone, não baixe release e não puxe imagem de `Autumn-27/ARTEX` ou `autumn27/artex`.
 
-## Requisitos
+## Pré-requisitos
 
 - Linux
 - Git
 - Go 1.26 ou superior
 - Node.js 20 ou superior e npm
 - PostgreSQL 16
-- Docker e Docker Compose, apenas se for usar o caminho Docker
+- `curl`, `xz-utils` e `ca-certificates`
 
-## Instalação local
+No Ubuntu 24.04, os pacotes `golang-go` e `nodejs` do `apt` não atendem essas versões. Use os tarballs oficiais abaixo.
+
+## Obtenção do código
+
+O repositório é privado. Use uma credencial GitHub com acesso de leitura.
 
 ```bash
-git clone https://github.com/DougLockshield/ARTEX.git
+git clone --branch ui/lockshield-login --single-branch https://github.com/DougLockshield/ARTEX.git
 cd ARTEX
-cp config.example.json config.json
+git rev-parse HEAD
 ```
 
-Edite `config.json` com host, porta, usuário e senha do PostgreSQL do laboratório. Não reutilize senha de outro ambiente.
+Se a máquina Linux não tiver credencial GitHub, clone na estação autenticada, gere um bundle e copie-o para o Linux. O procedimento está no guia detalhado.
+
+## Instalação das dependências
 
 ```bash
-cd web && npm ci && npm run build:static && cd ..
+sudo apt-get update
+sudo apt-get install -y postgresql-16 postgresql-client-16 ca-certificates curl xz-utils git
+```
+
+```bash
+cd /tmp
+curl -fsSLO https://go.dev/dl/go1.26.12.linux-amd64.tar.gz
+echo "625e6b3f7170876645a980a9c5813c1bba8b3182ba2d06f002b8dcbb599b9f1f  go1.26.12.linux-amd64.tar.gz" | sha256sum -c -
+sudo rm -rf /usr/local/go
+sudo tar -C /usr/local -xzf /tmp/go1.26.12.linux-amd64.tar.gz
+```
+
+```bash
+cd /tmp
+curl -fsSLO https://nodejs.org/dist/v20.20.2/node-v20.20.2-linux-x64.tar.xz
+echo "df770b2a6f130ed8627c9782c988fda9669fa23898329a61a871e32f965e007d  node-v20.20.2-linux-x64.tar.xz" | sha256sum -c -
+sudo tar -xJf /tmp/node-v20.20.2-linux-x64.tar.xz -C /usr/local --strip-components=1
+```
+
+```bash
+echo 'export PATH=/usr/local/go/bin:/usr/local/bin:$PATH' >> ~/.profile
+export PATH=/usr/local/go/bin:/usr/local/bin:$PATH
+go version
+node -v
+npm -v
+psql --version
+```
+
+Em ARM, use os tarballs `linux-arm64` e confira o SHA-256 correspondente.
+
+## Configuração do banco de dados e da aplicação
+
+```bash
+sudo systemctl enable --now postgresql
+sudo -u postgres psql -P pager=off -c "SHOW listen_addresses;" -c "SHOW port;"
+sudo -u postgres psql -P pager=off -c "CREATE USER artex WITH PASSWORD 'CHANGE_ME_PG_PASSWORD';"
+sudo -u postgres psql -P pager=off -c "CREATE DATABASE artex OWNER artex;"
+```
+
+```bash
+cp config.example.json config.json
+chmod 600 config.json
+```
+
+Edite `config.json`. O PostgreSQL do Ubuntu escuta em `5432`; o exemplo do repositório traz `5433`.
+
+```json
+{
+  "database": {
+    "host": "127.0.0.1",
+    "port": 5432,
+    "user": "artex",
+    "password": "CHANGE_ME_PG_PASSWORD",
+    "dbname": "artex",
+    "sslmode": "disable"
+  },
+  "skill_dir": "/home/linux/ARTEX/skills"
+}
+```
+
+Não grave `config.json` no Git. Não configure provedor de IA neste primeiro acesso.
+
+## Compilação e inicialização
+
+```bash
+cd web
+npm ci
+npm run build:static
+cd ..
 mkdir -p server/webui/dist
 cp -R web/out/. server/webui/dist/
-CGO_ENABLED=0 go build -tags embedui -o artex ./cmd/artex
-./start.sh
+CGO_ENABLED=0 go build -tags embedui -trimpath -o artex ./cmd/artex
 ```
 
-Abra `http://localhost:8787` e conclua o setup inicial.
-
-## Instalação com Docker
-
-Obtenha antes as imagens oficiais. O Compose não faz pull automático.
+Para acesso local:
 
 ```bash
-docker pull postgres:16-alpine
-docker pull python:3.12-slim-bookworm
-cp .env.example .env
+./start.sh -addr 127.0.0.1:8787
 ```
 
-Edite `.env` e troque `POSTGRES_PASSWORD` por uma senha exclusiva do laboratório.
+Para acesso pela rede local do laboratório, use o IP da máquina Linux. Não encaminhe a porta 8787 no roteador.
 
 ```bash
-cd web && npm ci && npm run build:static && cd ..
-mkdir -p server/webui/dist dist/amd64
-cp -R web/out/. server/webui/dist/
-CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -tags embedui -o dist/amd64/artex ./cmd/artex
-docker compose up -d --build --pull never
+LAN_IP=$(hostname -I | awk '{print $1}')
+nohup ./start.sh -addr "${LAN_IP}:8787" > artex.log 2>&1 &
 ```
 
-Em ARM, use `GOARCH=arm64` e `dist/arm64/artex`.
+```bash
+curl -sS "http://${LAN_IP}:8787/api/health"
+curl -sS "http://${LAN_IP}:8787/api/auth/status"
+```
 
-Abra `http://localhost:8787`.
+Para encerrar:
 
-## O que esta instalação não faz
+```bash
+pkill -TERM -f "./start.sh -addr ${LAN_IP}:8787"
+```
 
-- Não atualiza sozinha a partir do upstream.
-- Não executa instalador remoto.
-- Não baixa a imagem `autumn27/artex`.
-- Não grava senha, token ou `.env` no repositório.
+## Primeiro acesso e configuração da senha
 
-Controles e riscos restantes: [defense/README.md](defense/README.md) e [defense/RESIDUAL_RISKS.md](defense/RESIDUAL_RISKS.md).
+1. Abra `http://<IP_DA_REDE_LOCAL>:8787`.
+2. Na primeira subida, a aplicação abre `/setup`.
+3. Defina uma senha com pelo menos 8 caracteres e confirme.
+4. Depois do setup, ou nas entradas seguintes, abra `/login`.
+5. Clique em **Usage Notice**, role o texto até o final e aceite os termos.
+6. O usuário é fixo: `ARTEX`.
+7. Informe a senha e clique em **Log in**.
+
+O botão **Log in** permanece bloqueado enquanto a senha estiver vazia ou o Usage Notice não tiver sido aceito.
+
+O sucesso do login abre `/function/tasks`. Para sair, use **Log out** no menu do usuário.
+
+## Licença e créditos originais
+
+Este software é distribuído sob a GNU Affero General Public License v3.0. O texto completo está em [LICENSE](LICENSE).
+
+A licença AGPL-3.0 e os créditos dos autores originais do projeto ARTEX estão preservados, inclusive no Usage Notice.
+
+Controles defensivos: [defense/README.md](defense/README.md).
