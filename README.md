@@ -196,7 +196,6 @@ O Usage Notice da aplicação descreve o escopo de uso pretendido pelos autores 
 | --- | --- |
 | 2026-12-09 | Linha de base documental de segurança do laboratório. |
 | 2026-12-27 | Registro dos controles defensivos de supply chain e inclusão da aplicação instalável para laboratório isolado. |
-| 2027-01-01 | Interface de autenticação Lockshield Edition e apontamento da instalação para a branch `main`. |
 | 2027-01-01 | Identificação da edição derivada, créditos, uso responsável, `SECURITY.md` e atualização manual pelo Git a partir de `DougLockshield/ARTEX`. |
 
 ## Licença e créditos originais
