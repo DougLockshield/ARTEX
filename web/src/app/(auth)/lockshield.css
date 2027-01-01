@@ -1,0 +1,559 @@
+.lockshield-login {
+  --ls-accent: #f23f4b;
+  --ls-radius: 9px;
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  min-height: 100dvh;
+  overflow: hidden;
+  color: #f5f5f6;
+  background: #0a0b0e;
+  font-size: 13px;
+  line-height: 1.4;
+  isolation: isolate;
+}
+
+.lockshield-login *,
+.lockshield-login *::before,
+.lockshield-login *::after {
+  box-sizing: border-box;
+}
+
+.lockshield-brand {
+  min-width: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 35px 35px 36px;
+  background: radial-gradient(ellipse at 50% 47%, #51131c 0%, #1e111a 35%, #101016 65%, #101217 100%);
+  border-right: 1px solid #29232a;
+}
+
+.lockshield-brand::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 29px 29px;
+  mask-image: radial-gradient(ellipse at center, #000 10%, transparent 80%);
+}
+
+.lockshield-wordmark {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-weight: 750;
+  letter-spacing: 2.5px;
+  font-size: 22px;
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+.lockshield-symbol {
+  display: inline-block;
+  width: 31px;
+  height: 29px;
+  position: relative;
+  flex: none;
+  color: var(--ls-accent);
+}
+
+.lockshield-symbol i,
+.lockshield-symbol b {
+  position: absolute;
+  display: block;
+  background: currentColor;
+  width: 7px;
+  height: 28px;
+  border-radius: 1px;
+  top: 0;
+}
+
+.lockshield-symbol i {
+  left: 7px;
+  transform: skew(-29deg);
+}
+
+.lockshield-symbol b {
+  left: 18px;
+  transform: skew(29deg);
+}
+
+.lockshield-symbol::after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  bottom: 4px;
+  width: 8px;
+  height: 4px;
+  background: #f4f4f4;
+  transform: skew(-26deg);
+}
+
+.lockshield-divider {
+  height: 28px;
+  width: 1px;
+  background: #55515a;
+  margin-left: 2px;
+}
+
+.lockshield-edition {
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 1.5px;
+  line-height: 1.3;
+  color: #d1cdd0;
+}
+
+.lockshield-scene {
+  position: absolute;
+  left: 50%;
+  top: 43%;
+  width: min(76%, 330px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 0 22px #ee31302c);
+}
+
+.lockshield-orb {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid #a54a54;
+  opacity: 0.42;
+}
+
+.lockshield-orb-outer {
+  border-style: dashed;
+  animation: lockshield-orbit 44s linear infinite;
+}
+
+.lockshield-orb-middle {
+  inset: 12%;
+  border-color: #f14554;
+  border-right-color: transparent;
+  border-bottom-color: #f1455425;
+  opacity: 0.8;
+  animation: lockshield-orbit 27s linear infinite reverse;
+}
+
+.lockshield-orb-inner {
+  inset: 25%;
+  border-color: #f145543f;
+  box-shadow:
+    0 0 30px #f1455422,
+    inset 0 0 50px #53151c70;
+}
+
+.lockshield-scan {
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  border-top-color: #ff6970;
+  transform: rotate(-33deg);
+  filter: drop-shadow(0 0 4px #ff5d65);
+  animation: lockshield-orbit 16s linear infinite;
+}
+
+.lockshield-mark {
+  width: 32%;
+  aspect-ratio: 1.1;
+  position: relative;
+  filter: drop-shadow(0 0 20px #ea3a48aa);
+}
+
+.lockshield-mark i,
+.lockshield-mark b {
+  display: block;
+  position: absolute;
+  height: 87%;
+  width: 18%;
+  top: 5%;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #ff9da4, #ff4b59 54%, #8f1528);
+}
+
+.lockshield-mark i {
+  left: 26%;
+  transform: skew(-29deg);
+}
+
+.lockshield-mark b {
+  right: 25%;
+  transform: skew(29deg);
+}
+
+.lockshield-mark span {
+  position: absolute;
+  bottom: 12%;
+  left: 31%;
+  height: 12%;
+  width: 25%;
+  background: #ffe7e8;
+  transform: skew(-28deg);
+  z-index: 1;
+}
+
+.lockshield-dot {
+  width: 5px;
+  height: 5px;
+  background: #ff949a;
+  box-shadow: 0 0 9px #ff4b59;
+  position: absolute;
+  border-radius: 50%;
+}
+
+.lockshield-dot-a {
+  left: 16%;
+  top: 14%;
+}
+
+.lockshield-dot-b {
+  right: 20%;
+  bottom: 17%;
+}
+
+.lockshield-dot-c {
+  left: 6%;
+  bottom: 28%;
+  width: 3px;
+  height: 3px;
+}
+
+@keyframes lockshield-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.lockshield-caption {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding-top: 280px;
+}
+
+.lockshield-title {
+  font-size: clamp(25px, 4vw, 37px);
+  font-weight: 670;
+  letter-spacing: -1.4px;
+  line-height: 1.06;
+  margin: 12px 0 11px;
+}
+
+.lockshield-title em {
+  font-style: normal;
+  color: #d9959b;
+}
+
+.lockshield-auth {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 42px 36px;
+  background: #0c0d10;
+}
+
+.lockshield-auth-inner {
+  width: 100%;
+  max-width: 350px;
+  min-width: 0;
+}
+
+.lockshield-access {
+  color: #d98c94;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.lockshield-access svg,
+.lockshield-footer svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.lockshield-auth-inner h1,
+.lockshield-auth-inner h2 {
+  font-size: 30px;
+  letter-spacing: -1.2px;
+  font-weight: 670;
+  line-height: 1.1;
+  margin: 0 0 10px;
+  color: #f9f9fa;
+}
+
+.lockshield-copy {
+  font-size: 13px;
+  color: #a5a7b0;
+  margin: 0 0 29px;
+}
+
+.lockshield-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.lockshield-form > label,
+.lockshield-label {
+  font-size: 12px;
+  font-weight: 550;
+  color: #d8d9de;
+  display: block;
+}
+
+.lockshield-field {
+  height: 45px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 7px;
+  padding: 0 12px;
+  background: #14161a;
+  border: 1px solid #30323a;
+  border-radius: var(--ls-radius);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.lockshield-field:focus-within {
+  border-color: var(--ls-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ls-accent) 22%, transparent);
+}
+
+.lockshield-field > svg {
+  color: #9497a1;
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.lockshield-field input {
+  min-width: 0;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: 0;
+  color: #f3f3f4;
+  padding: 0;
+  outline: none;
+  font-size: 13px;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.lockshield-field input::placeholder {
+  color: #777a85;
+}
+
+.lockshield-field input:read-only {
+  color: #c8c9d0;
+}
+
+.lockshield-pass-toggle {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #a0a2ab;
+  width: 28px;
+  height: 32px;
+  flex: none;
+  cursor: pointer;
+}
+
+.lockshield-pass-toggle svg {
+  width: 16px;
+  height: 16px;
+}
+
+.lockshield-agreement {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 4px;
+  font-size: 11px;
+  color: #b5b7c0;
+  line-height: 1.5;
+}
+
+.lockshield-agreement label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 400;
+  white-space: normal;
+  margin: 0;
+}
+
+.lockshield-notice {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: #e8a0a6;
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lockshield-submit {
+  min-height: 44px;
+  width: 100%;
+  border: 1px solid color-mix(in srgb, var(--ls-accent) 80%, #fff);
+  border-radius: var(--ls-radius);
+  background: var(--ls-accent);
+  color: #fff;
+  font-weight: 650;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 15px;
+  position: relative;
+  cursor: pointer;
+}
+
+.lockshield-submit:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.lockshield-submit svg {
+  width: 16px;
+  height: 16px;
+  position: absolute;
+  right: 14px;
+}
+
+.lockshield-error {
+  font-size: 12px;
+  color: #ff8b93;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.lockshield-footer {
+  margin-top: 24px;
+  border-top: 1px solid #26282e;
+  padding-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: #9fa2ab;
+}
+
+.lockshield-checking {
+  display: flex;
+  min-height: 100dvh;
+  align-items: center;
+  justify-content: center;
+  background: #0a0b0e;
+  color: #a5a7b0;
+  font-size: 13px;
+}
+
+.lockshield-dialog {
+  background: #15161b !important;
+  color: #f5f5f6 !important;
+  border: 1px solid #3d4047;
+}
+
+.lockshield-dialog [data-slot="dialog-title"],
+.lockshield-dialog h4,
+.lockshield-dialog .text-foreground {
+  color: #f5f5f6;
+}
+
+.lockshield-dialog .text-muted-foreground,
+.lockshield-dialog p,
+.lockshield-dialog li {
+  color: #b8bac2;
+}
+
+@media (max-width: 750px) {
+  .lockshield-brand {
+    padding: 28px 22px;
+  }
+
+  .lockshield-auth {
+    padding: 32px 24px;
+  }
+
+  .lockshield-wordmark {
+    gap: 7px;
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 860px) {
+  .lockshield-login {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(280px, 38dvh) 1fr;
+    overflow: auto;
+  }
+
+  .lockshield-brand {
+    border-right: 0;
+    border-bottom: 1px solid #29232a;
+    padding: 22px 23px 20px;
+    min-height: 280px;
+  }
+
+  .lockshield-scene {
+    width: 180px;
+    top: 48%;
+  }
+
+  .lockshield-caption {
+    padding-top: 150px;
+  }
+
+  .lockshield-title {
+    font-size: 26px;
+    margin: 7px 0 5px;
+  }
+
+  .lockshield-auth {
+    padding: 27px 24px 36px;
+  }
+
+  .lockshield-auth-inner h1,
+  .lockshield-auth-inner h2 {
+    font-size: 27px;
+  }
+
+  .lockshield-copy {
+    margin-bottom: 23px;
+  }
+
+  .lockshield-field input {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lockshield-orb-outer,
+  .lockshield-orb-middle,
+  .lockshield-scan {
+    animation: none;
+  }
+}
