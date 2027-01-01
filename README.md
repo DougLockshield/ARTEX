@@ -1,4 +1,4 @@
-# ARTEX — Lockshield Edition
+# ARTEX — Lockshield
 
 Edição derivada do projeto ARTEX, personalizada por Douglas Lockshield.
 
@@ -6,7 +6,6 @@ Esta edição não é uma distribuição oficial dos autores originais do ARTEX.
 
 ## Sobre esta edição
 
-- Interface de autenticação Lockshield Edition, com usuário fixo `ARTEX`, definição inicial de senha e aceite do Usage Notice.
 - Controles defensivos de supply chain descritos em [defense/README.md](defense/README.md). Self-update, consulta de versão ao upstream original, troca automática do executável, instaladores remotos conhecidos, pull automático de imagem e publicação automática de release permanecem desativados.
 - Instalação a partir deste repositório, pelo caminho local homologado.
 
