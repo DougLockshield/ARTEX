@@ -1,47 +1,65 @@
 # Controles defensivos de supply chain
 
-Este diretório concentra a política de supply chain. Os componentes de pentest (`agent`, `intercept`, `traffic`, `enrich`, `guard`) não são o ponto de aplicação desta política.
+Esta documentação descreve os mecanismos de proteção da cadeia de fornecimento implementados na ARTEX — Lockshield Edition.
 
-## Controles obrigatórios
+## Escopo
 
-Estes controles recusam a ação no código ou no script. Não dependem de o operador ler um aviso.
+Os controles concentram-se nos processos de instalação, atualização, distribuição e integridade da aplicação. Não constituem um mecanismo de isolamento ou restrição integral das funcionalidades executadas em runtime.
 
-| Controle | Aplicação efetiva | Efeito |
+## Controles efetivos
+
+Os controles abaixo são aplicados diretamente pelo código ou pelos scripts, independentemente dos avisos apresentados ao operador.
+
+| Controle | Implementação | Comportamento |
 | --- | --- | --- |
-| Self-update | `defense/policy.go` (`SelfUpdateEnabled`), `server/update.go`, `selfupdate/stage.go` | `/api/update/apply` responde 403 e `Stage` retorna antes da rede. |
-| Consulta de versão ao upstream | `defense/policy.go` (`UpstreamVersionCheckEnabled`), `server/update.go` | `/api/update/check` devolve só a versão local e não chama `FetchLatest`. |
-| Troca do executável | `defense/policy.go` (`BinaryReplacementEnabled`), `selfupdate/bootstrap.go`, `server/update.go` | A inicialização não aplica `artex.new` e o rollback responde 403. |
-| Script remoto de instalação | `install.sh`, `Dockerfile` | `install.sh` não executa `get.docker.com`. O `Dockerfile` não executa o instalador do NodeSource. Node entra por tarball oficial com SHA-256. |
-| Pull automático no Compose principal | `docker-compose.yml`, `install.sh`, `update.sh` | `pull_policy: never`. O Compose constrói `artex:local` neste repositório. `update.sh` recusa `docker compose pull`. A imagem `autumn27/artex` não é referenciada. |
-| Pull automático no Compose de benchmark | `docker-compose.bench.yml` | `pull_policy: never`. O arquivo ainda declara build; `Dockerfile.bench` não está neste tree. |
-| Disparo automático do release | `.github/workflows/release.yml` | O gatilho `push` de tag `v*` foi removido. O workflow não cria GitHub Release e não publica imagem. |
+| Self-update | `defense/policy.go`, `server/update.go`, `selfupdate/stage.go` | Atualização automática desativada. |
+| Consulta ao upstream | `defense/policy.go`, `server/update.go` | Retorna informações da versão local sem consultar o upstream original. |
+| Substituição do executável | `defense/policy.go`, `selfupdate/bootstrap.go`, `server/update.go` | Substituição automática do binário e rollback desativados. |
+| Instaladores remotos | `install.sh`, `Dockerfile` | Instaladores remotos conhecidos foram removidos. O Node.js é obtido de fonte oficial com verificação SHA-256. |
+| Pull automático de imagens | `docker-compose.yml`, `install.sh`, `update.sh` | Pull automático desativado. A configuração utiliza a imagem construída localmente. |
+| Compose de benchmark | `docker-compose.bench.yml` | Pull automático desativado. O `Dockerfile.bench` não está presente no repositório atual. |
+| Publicação automática | `.github/workflows/release.yml` | Publicação automática de releases e imagens desativada. |
 
-## Controles apenas declarados ou instrutivos
+## Controles declarativos
 
-Estes itens estão escritos como política ou instrução. Eles não bloqueiam a ação sozinhos.
+Os itens abaixo representam políticas ou orientações que não possuem aplicação integral em todos os fluxos de execução.
 
-| Item | Por que não é aplicação efetiva |
+| Política | Estado |
 | --- | --- |
-| `RemoteScriptExecutionEnabled` | A constante existe em `defense/policy.go` e não tem chamador Go. O bloqueio real está só na remoção dos dois instaladores conhecidos. O executor de comandos do pentest não consulta essa flag. |
-| `RuntimeDependencyInstallEnabled` | Sem chamador Go. As skills de Playwright e api-recon pedem para não instalar pacote durante a execução. O agente ainda pode executar shell. |
-| `AutomaticImagePullEnabled` | Sem chamador Go. O Compose e os scripts aplicam a recusa por conta própria. Um `docker pull` manual fora desses arquivos não é impedido por esta constante. |
-| `ErrRemoteScriptDisabled`, `ErrRuntimeInstallDisabled`, `ErrImagePullDisabled` | Erros declarados e não retornados por nenhum caminho atual. |
-| Avisos do README e textos das skills | Orientam o operador e o agente. Não são uma trava de execução. |
+| `RemoteScriptExecutionEnabled` | Declarativa, sem aplicação global no runtime. |
+| `RuntimeDependencyInstallEnabled` | Declarativa, sem aplicação global no runtime. |
+| `AutomaticImagePullEnabled` | Declarativa. A proteção efetiva é aplicada pelas configurações e pelos scripts controlados. |
+| `ErrRemoteScriptDisabled`, `ErrRuntimeInstallDisabled` e `ErrImagePullDisabled` | Erros declarados, sem utilização nos fluxos atuais. |
+| Avisos e instruções das skills | Orientações de uso, sem garantia de bloqueio técnico. |
 
-## Integridade preservada
+A existência dessas políticas não deve ser interpretada como garantia de isolamento ou impedimento universal de execução.
 
-- `selfupdate/stage.go` mantém a comparação com `SHA256SUMS` e o SHA-256 do binário.
-- `go.sum` e `web/package-lock.json` não foram alterados.
-- `build.sh` continua gerando `SHA256SUMS` se um pacote for produzido manualmente.
+## Integridade
 
-Essas verificações não autorizam download nem instalação.
+Os mecanismos de verificação de integridade existentes foram preservados:
 
-## O que esta política não faz
+- Verificação SHA-256 em `selfupdate/stage.go`.
+- Arquivos de dependências `go.sum` e `web/package-lock.json`.
+- Geração de `SHA256SUMS` pelo `build.sh`, quando aplicável.
 
-- Não aponta self-update, Compose ou README para outro repositório.
-- Não altera a licença AGPL-3.0 nem os créditos dos autores originais.
-- Não impede um operador de baixar imagem, clonar ou instalar pacote fora dos scripts controlados.
+Esses mecanismos não reativam nem autorizam processos automáticos de download ou instalação.
 
-Inventário de dependências: [EXTERNAL_DEPENDENCIES.md](EXTERNAL_DEPENDENCIES.md).
-Revisão do histórico: [HISTORY_REVIEW.md](HISTORY_REVIEW.md).
-Limitações restantes: [RESIDUAL_RISKS.md](RESIDUAL_RISKS.md).
+## Limitações
+
+Esta política:
+
+- Não constitui um sandbox de execução.
+- Não substitui o isolamento do ambiente.
+- Não garante o controle de ações realizadas fora dos fluxos protegidos.
+- Não estabelece proteção integral contra todos os riscos de supply chain.
+- Não modifica a licença ou os créditos dos autores originais.
+
+## Documentação complementar
+
+- [Inventário de dependências](EXTERNAL_DEPENDENCIES.md)
+- [Revisão do histórico](HISTORY_REVIEW.md)
+- [Riscos residuais](RESIDUAL_RISKS.md)
+
+---
+
+**ARTEX — Lockshield Edition** | Douglas Lockshield
